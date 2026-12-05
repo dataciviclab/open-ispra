@@ -41,12 +41,18 @@ con.execute("""
 """).fetchdf()
 ```
 
-### MCP (toolkit)
+### MCP del Lab (`dataciviclab`)
 
+I dataset pubblicati si interrogano con il server MCP `dataciviclab`
+([dcl-mcp](https://github.com/dataciviclab/dcl-mcp)):
+
+```python
+find("<tema>")          # trova dataset e slug
+explore("ispra_bathw")       # colonne, anni, marts, gcs_path
+gcs_query("ispra_bathw", "SELECT * FROM _data LIMIT 10")
 ```
-toolkit_dataset(action='find', query='ispra')
-toolkit_query(action='run', datasets=['ispra_bathw'], sql='SELECT * FROM clean LIMIT 10')
-```
+
+`_data` è il parquet clean del dataset; per i mart aggiungi `layer="mart"`.
 
 ### Parquet diretto
 
