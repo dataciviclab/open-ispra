@@ -6,21 +6,22 @@ dataset:
   source_id: "ispra_linked_data"
   tags: [ambiente, ispra, mare, livello, maree, clima]
   category: ambiente
-  description: "Rete Mareografica Nazionale — livelli marini da 36 stazioni costiere italiane (2010-2023). Dati orari da boe e st fisse."
+  description: "Rete Mareografica Nazionale — livello idrometrico (cm) da 36 stazioni costiere italiane. Copertura reale 2014-2022 (2022 fino ad aprile; buchi 2015-2018); il 2023 e i pre-2014 hydrometric non esistono sul server."
+  # Anno nominale del run/partizione (non è un anno di dati: il 2023 non ha file).
   years: [2023]
-  # Copertura reale del clean pubblicato: 2010-2022.
-  # (La description dice 2010-2023: da riverificare quando il fetch verra'
-  #  reso eseguibile — vedi issue #4 sul client timeout.)
-  time_coverage: {start_year: 2010, end_year: 2022}
+  # Copertura reale verificata con audit HEAD su 30.411 URL del grafo:
+  # hydrometric 200: 2.714 file / 5.138 dichiarati (2014-2022-04);
+  # 2010-2013: 0 file hydrometric (esiste solo airPres Ancona, fuori scope).
+  time_coverage: {start_year: 2014, end_year: 2022}
 
 raw:
   sources:
     - name: "ispra_rmn_fetch"
       type: "script"
       client:
-        # Il fetch scarica ~30K CSV: ~11-15 min, variabile col carico. A 900s
-        # andava in timeout a intermittenza (run #9 rosso, run 2026-11-01 ok).
-        # 1800s = 2x headroom. Ottimizzazione incrementale/parallela: issue #4.
+        # Solo hydrometric: 5.138 URL nel grafo, ~2.714 file 200 (~290 MB).
+        # Il download è molto più leggero del vecchio fetch di tutti i 6 sensori;
+        # 1800s resta di margine per il server esterno.
         timeout: 1800
       args:
         command: "python scripts/fetch_rmn.py raw_input.csv"
@@ -34,14 +35,15 @@ clean:
     source: auto
     mode: latest
     strict_mode: false
+    quote: '"'
     columns:
       station_id: VARCHAR
-      year: VARCHAR
-      month: VARCHAR
+      anno: VARCHAR
+      mese: VARCHAR
       timestamp_utc: VARCHAR
-      level: VARCHAR
+      livello: VARCHAR
   validate:
-    not_null: [station_id, anno]
+    not_null: [station_id, anno, mese, timestamp_utc, livello]
     min_rows: 1000000
 
 mart:
@@ -56,8 +58,12 @@ mart:
   validate:
     table_rules:
       mart_stazioni:
+        required_columns: [station_id, totale_osservazioni, anni_attivi, primo_anno, ultimo_anno, media_livello, min_livello, max_livello, std_livello]
+        primary_key: [station_id]
         min_rows: 30
       mart_sintesi:
+        required_columns: [station_id, anno, osservazioni, media_livello, min_livello, max_livello, std_livello]
+        primary_key: [station_id, anno]
         min_rows: 10
 
 validation:

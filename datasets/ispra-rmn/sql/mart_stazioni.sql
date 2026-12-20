@@ -1,5 +1,5 @@
 -- ISPRA RMN — MART Stazioni
--- Statistiche per stazione: copertura, media, min/max
+-- Copertura e statistiche del livello idrometrico per stazione (cm)
 
 SELECT
     station_id,

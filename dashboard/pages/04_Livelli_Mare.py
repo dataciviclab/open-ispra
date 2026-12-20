@@ -1,4 +1,4 @@
-"""Livelli Mare — Deep dive: rete mareografica nazionale."""
+"""Livelli Mare — Deep dive: Rete Mareografica Nazionale (livello idrometrico)."""
 
 import plotly.graph_objects as go
 import streamlit as st
@@ -6,32 +6,19 @@ from sources import fmt_num, load_mart_rmn
 
 st.title("🌊 Livelli del Mare")
 
-# ── Warning: cambio protocollo 2014 ─────────────────────────────────────
-st.warning(
-    "⚠️ **Cambio protocollo nel 2014**: prima del 2014 i dati avevano "
-    "frequenza oraria e riferimento diverso. I dati mostrati sono "
-    "**solo post-2014** per coerenza. I dati pre-2014 sono disponibili "
-    "nel layer clean ma non sono comparabili."
+st.info(
+    "Livello idrometrico (cm) dalla Rete Mareografica Nazionale. "
+    "Copertura reale: **2014-2022 (2022 fino ad aprile)**, con buchi nel "
+    "2015-2018; 9 stazioni hanno 12 mesi su 12 dal 2014 al 2021. "
+    "I valori sono relativi allo zero locale della stazione."
 )
 
-# ── Load data (filter post-2014) ────────────────────────────────────────
-df_stazioni_raw = load_mart_rmn("mart_stazioni")
-df_sintesi_raw = load_mart_rmn("mart_sintesi")
-
-if df_stazioni_raw.empty or df_sintesi_raw.empty:
-    st.warning("Nessun dato disponibile.")
-    st.stop()
-
-# Filtra post-2014 (il mart potrebbe non avere ancora la colonna era)
-if "era" in df_sintesi_raw.columns:
-    df_sintesi = df_sintesi_raw[df_sintesi_raw["era"] == "post_2014"]
-    df_stazioni = df_stazioni_raw[df_stazioni_raw["era"] == "post_2014"]
-else:
-    df_sintesi = df_sintesi_raw[df_sintesi_raw["anno"] >= 2014]
-    df_stazioni = df_stazioni_raw[df_stazioni_raw["primo_anno"] >= 2014]
+# ── Load data ────────────────────────────────────────────────────────────
+df_stazioni = load_mart_rmn("mart_stazioni")
+df_sintesi = load_mart_rmn("mart_sintesi")
 
 if df_stazioni.empty or df_sintesi.empty:
-    st.warning("Nessun dato post-2014 disponibile.")
+    st.warning("Nessun dato disponibile.")
     st.stop()
 
 # ── KPI Row ──────────────────────────────────────────────────────────────
@@ -80,7 +67,7 @@ if not df_sta.empty:
     ))
     fig.update_layout(
         height=350, margin={"t": 20, "b": 40},
-        yaxis_title="Livello", xaxis_title="Anno",
+        yaxis_title="Livello (cm)", xaxis_title="Anno",
     )
     st.plotly_chart(fig, width="stretch")
 else:
@@ -114,9 +101,9 @@ for sta in stazioni[:10]:  # max 10 stazioni per leggibilità
     ))
 fig2.update_layout(
     height=400, margin={"t": 20, "b": 40},
-    yaxis_title="Livello medio", xaxis_title="Anno",
+    yaxis_title="Livello medio (cm)", xaxis_title="Anno",
     legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
 )
 st.plotly_chart(fig2, width="stretch")
 
-st.caption("Dati: ISPRA — Rete Mareografica Nazionale (post-2014) · Fonte: open-ispra")
+st.caption("Dati: ISPRA — Rete Mareografica Nazionale, livello idrometrico (2014-2022) · Fonte: open-ispra")

@@ -39,12 +39,7 @@ else:
 
 df_rmn = load_mart_rmn("mart_stazioni")
 if not df_rmn.empty:
-    # Post-2014 per coerenza
-    if "era" in df_rmn.columns:
-        df_rmn_post = df_rmn[df_rmn["era"] == "post_2014"]
-    else:
-        df_rmn_post = df_rmn[df_rmn["primo_anno"] >= 2014]
-    k3.metric("Stazioni mare", fmt_num(len(df_rmn_post)) if not df_rmn_post.empty else "—")
+    k3.metric("Stazioni mare", fmt_num(int(df_rmn["station_id"].nunique())))
 else:
     k3.metric("Stazioni mare", "—")
 
