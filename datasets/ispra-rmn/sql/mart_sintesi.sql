@@ -1,5 +1,5 @@
 -- ISPRA RMN — MART Sintesi
--- Media livello mare per stazione × anno (trend level rise)
+-- Media livello idrometrico (cm) per stazione × anno
 
 SELECT
     station_id,

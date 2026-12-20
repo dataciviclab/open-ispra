@@ -6,7 +6,7 @@ dataset:
   source_id: "ispra_linked_data"
   tags: [ambiente, ispra, qualita-urbana, comuni]
   category: ambiente
-  description: "Qualita ambientale urbana in Italia (1970-2019). Indicatori ambientali per comune da linked.isprambiente.it. 27 anni, ~245-600 comuni."
+  description: "Qualita ambientale urbana in Italia (1970-2019). Indicatori ambientali da linked.isprambiente.it. 26 anni con dati (1999 vuoto; 2019 parziale), 151 comuni, 468 indicatori."
   years: [2018]
   # Copertura reale: serie 1970-2019 in un unico fetch.
   time_coverage: {start_year: 1970, end_year: 2019}
@@ -30,6 +30,10 @@ clean:
     source: auto
     mode: latest
     strict_mode: false
+    # Le label contengono virgole (es. "0=NO,1=SI") e la prima quota
+    # compare oltre il sample_size di DuckDB: senza quote esplicito le
+    # righe con uom 0=no1=yes vengono lette male e perse.
+    quote: '"'
     columns:
       uri: VARCHAR
       label: VARCHAR

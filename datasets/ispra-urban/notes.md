@@ -22,16 +22,22 @@ Ogni indicatore è un nodo con:
 - `year`: anno (es. 2018)
 
 ## Anni disponibili
-1970-2019 (~50 anni, copertura molto disomogenea tra anni e indicatori)
+Anni con dati verificati (26): 1970, 1982, 1990, 1991, 1995, 1998,
+2000-2018, 2019 (parziale, ~2.4K righe). 1999 esiste nel catalogo ma il
+grafo è vuoto; non è più interrogato dallo script.
 
 ## Volume
-~9.000-26.000 righe/anno. Circa 150 comuni + 125 province + 20 regioni
+~48-27.068 righe/anno (clean totale: 205.044). 151 comuni distinti (6 cifre),
+125 province e 20 regioni; 468 indicatori, 39 unità di misura.
 (il codice `istat` nel URI NON è sempre un comune — vedi `livello` nel clean).
 
 ## Quirks
 - Il codice ISTAT nel URI è a lunghezza variabile: 6 = comune, 3 = provincia,
   2 = regione. La colonna `livello` nel clean lo esplicita.
-- Non sono ~600 comuni: i comuni distinti (6 cifre) sono ~150.
+- Non sono ~600 comuni: i comuni distinti (6 cifre) sono 151.
 - Diverse unità di misura: n, t, %, si/no, n*10+6, n/h, kg/inh, ecc. —
   una media unica dei valori NON è interpretabile.
+- Le label RDF contengono virgole (`0=NO,1=SI`): in `clean.read` serve
+  `quote: '"'`, altrimenti DuckDB (con `columns`/`skip`) non rileva le quote
+  entro il `sample_size` e perde le 3.598 righe `uom=0=no1=yes` (2010-2019).
 - Il dataset è molto ampio: serve paginazione SPARQL (pages=10, step=5000)
