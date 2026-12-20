@@ -56,7 +56,12 @@ mescolate alle concentrazioni.
 - Il fetch è filtrato in SPARQL sulle 4 metriche: nel 2021 ~1,26M righe
   (43% del grafo) invece di 2,9M; `cmax` da solo ~410k combinazioni.
 - `station_id` conserva il formato sorgente (es. `13GWAVA11(P)`); il join con
-  l'anagrafica stazioni va fatto su chiave canonica (da sistemare anche lì).
+  l'anagrafica stazioni va fatto su `station_key` (`lower` + solo `[a-z0-9]`,
+  già presente in entrambi i dataset; join verificato su 18.986/18.986 coppie
+  stazione/anno).
+- `ispra-pest` ha 7.725 `station_id` distinti ma 7.724 `station_key`: le
+  varianti sorgente `06SWITA0619SP_CANEO` e `06SWITA0619SP-CANEO` collassano
+  sulla stessa chiave canonica.
 
 ## Esecuzione
 ```bash
