@@ -23,10 +23,10 @@
       "category": "ambiente",
       "period": {
         "start": 1990,
-        "end": 2024
+        "end": 2025
       },
       "partitions": {
-        "2024": 173074
+        "2024": 184738
       },
       "columns": [
         {
@@ -47,6 +47,11 @@
           "semantic_type": "year"
         },
         {
+          "name": "valore_grezzo",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "valore",
           "type": "DOUBLE",
           "role": "metric"
@@ -62,7 +67,7 @@
         "ispra_bathw__mart_sintesi_anno"
       ],
       "last_run": {
-        "at": "2026-12-02T00:46:38.984064+00:00",
+        "at": "2026-12-20T16:38:28.923773+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -389,7 +394,7 @@
         "ispra_pest_stations__mart_stations"
       ],
       "last_run": {
-        "at": "2026-12-20T16:30:33.985517+00:00",
+        "at": "2026-12-20T16:38:17.328456+00:00",
         "year": 2021,
         "status": "SUCCESS"
       }
@@ -435,7 +440,7 @@
         "ispra_places__mart_places"
       ],
       "last_run": {
-        "at": "2026-12-20T16:23:31.563506+00:00",
+        "at": "2026-12-20T16:38:26.436050+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
