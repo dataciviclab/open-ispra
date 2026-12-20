@@ -169,7 +169,8 @@
         "ispra",
         "frane",
         "dissesto",
-        "idrogeologico"
+        "idrogeologico",
+        "monitoraggio"
       ],
       "category": "ambiente",
       "period": {
@@ -177,9 +178,25 @@
         "end": 2024
       },
       "partitions": {
-        "2024": 20
+        "2024": 5571
       },
       "columns": [
+        {
+          "name": "livello",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "uid",
+          "type": "INTEGER",
+          "role": "metric"
+        },
+        {
+          "name": "cod_reg",
+          "type": "INTEGER",
+          "role": "dimension",
+          "semantic_type": "region_code"
+        },
         {
           "name": "regione",
           "type": "VARCHAR",
@@ -187,23 +204,42 @@
           "semantic_type": "region_code"
         },
         {
-          "name": "cod_regione",
+          "name": "cod_prov",
           "type": "INTEGER",
           "role": "dimension",
-          "semantic_type": "region_code"
+          "semantic_type": "province_code"
         },
         {
-          "name": "nr_frane",
+          "name": "nome",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "metrica",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "chiave",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "valore",
           "type": "BIGINT",
           "role": "metric"
         }
       ],
       "mart_refs": [
         "ispra_iffi__mart_italia",
-        "ispra_iffi__mart_regioni"
+        "ispra_iffi__mart_regioni",
+        "ispra_iffi__mart_province",
+        "ispra_iffi__mart_frane_tipo",
+        "ispra_iffi__mart_eventi_anno",
+        "ispra_iffi__mart_siti_monitoraggio"
       ],
       "last_run": {
-        "at": "2026-12-02T00:48:04.363540+00:00",
+        "at": "2026-12-20T16:04:05.498291+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -311,7 +347,7 @@
         "ispra_pest_stations__mart_stations"
       ],
       "last_run": {
-        "at": "2026-12-20T15:51:56.216390+00:00",
+        "at": "2026-12-20T16:03:54.582535+00:00",
         "year": 2021,
         "status": "SUCCESS"
       }
@@ -357,7 +393,7 @@
         "ispra_places__mart_places"
       ],
       "last_run": {
-        "at": "2026-12-20T15:52:04.075148+00:00",
+        "at": "2026-12-20T16:04:02.665337+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -523,6 +559,28 @@
       "year": 2025
     },
     {
+      "slug": "ispra_iffi__mart_eventi_anno",
+      "dataset": "ispra_iffi",
+      "table": "mart_eventi_anno",
+      "layout": "year",
+      "year": 2024,
+      "primary_key": [
+        "cod_prov",
+        "anno"
+      ]
+    },
+    {
+      "slug": "ispra_iffi__mart_frane_tipo",
+      "dataset": "ispra_iffi",
+      "table": "mart_frane_tipo",
+      "layout": "year",
+      "year": 2024,
+      "primary_key": [
+        "cod_prov",
+        "cod_frana"
+      ]
+    },
+    {
       "slug": "ispra_iffi__mart_italia",
       "dataset": "ispra_iffi",
       "table": "mart_italia",
@@ -530,11 +588,36 @@
       "year": 2024
     },
     {
+      "slug": "ispra_iffi__mart_province",
+      "dataset": "ispra_iffi",
+      "table": "mart_province",
+      "layout": "year",
+      "year": 2024,
+      "primary_key": [
+        "cod_prov"
+      ]
+    },
+    {
       "slug": "ispra_iffi__mart_regioni",
       "dataset": "ispra_iffi",
       "table": "mart_regioni",
       "layout": "year",
-      "year": 2024
+      "year": 2024,
+      "primary_key": [
+        "regione"
+      ]
+    },
+    {
+      "slug": "ispra_iffi__mart_siti_monitoraggio",
+      "dataset": "ispra_iffi",
+      "table": "mart_siti_monitoraggio",
+      "layout": "year",
+      "year": 2024,
+      "primary_key": [
+        "cod_prov",
+        "tipo",
+        "cod"
+      ]
     },
     {
       "slug": "ispra_pest__mart_sintesi",
@@ -625,7 +708,7 @@
     {
       "id": "ispra_iffi",
       "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_italia, mart_regioni",
+      "detail": "mart senza required_columns/primary_key: mart_italia",
       "action": "completare mart.validate.table_rules per ogni tabella pubblica",
       "rule": "missing_mart_validation"
     },
@@ -635,13 +718,6 @@
       "detail": "mart senza required_columns/primary_key: mart_sintesi",
       "action": "completare mart.validate.table_rules per ogni tabella pubblica",
       "rule": "missing_mart_validation"
-    },
-    {
-      "id": "ispra_iffi",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualità e quirk del dataset",
-      "rule": "missing_notes"
     },
     {
       "id": "ispra_pest",
