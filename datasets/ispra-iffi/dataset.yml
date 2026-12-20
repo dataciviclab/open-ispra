@@ -4,9 +4,9 @@ schema_version: 1
 dataset:
   name: "ispra_iffi"
   source_id: "ispra"
-  tags: [ambiente, ispra, frane, dissesto, idrogeologico]
+  tags: [ambiente, ispra, frane, dissesto, idrogeologico, monitoraggio]
   category: ambiente
-  description: "Inventario dei Fenomeni Franosi in Italia (IFFI). Statistiche frane per regione e provincia da IdroGEO API."
+  description: "Inventario dei Fenomeni Franosi in Italia (IFFI). Riepiloghi Italia e 107 province da IdroGEO API: frane per tipo, eventi per anno, siti di monitoraggio, documenti/foto/video."
   years: [2024]
 
 raw:
@@ -14,7 +14,7 @@ raw:
     - name: "ispra_iffi_api"
       type: "script"
       purpose: api_harvest
-      reason: "IdroGEO API: statistiche frane Italia e per regione (endpoint italia/regioni)"
+      reason: "IdroGEO API: riepiloghi Italia e 107 province (frane per tipo, eventi per anno, siti di monitoraggio)"
       args:
         command: "python scripts/fetch_iffi.py raw_input.csv"
         output: "raw_input.csv"
@@ -22,11 +22,11 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [regione, nr_frane]
+  required_columns: [livello, uid, cod_reg, regione, cod_prov, nome, metrica, chiave, valore]
   validate:
-    not_null: [regione]
-    primary_key: [regione]
-    min_rows: 20
+    not_null: [livello, uid, metrica, valore]
+    primary_key: [livello, uid, metrica, chiave]
+    min_rows: 3000
 
 mart:
   tables:
@@ -34,15 +34,46 @@ mart:
       sql: "sql/mart_italia.sql"
     - name: "mart_regioni"
       sql: "sql/mart_regioni.sql"
+    - name: "mart_province"
+      sql: "sql/mart_province.sql"
+    - name: "mart_frane_tipo"
+      sql: "sql/mart_frane_tipo.sql"
+    - name: "mart_eventi_anno"
+      sql: "sql/mart_eventi_anno.sql"
+    - name: "mart_siti_monitoraggio"
+      sql: "sql/mart_siti_monitoraggio.sql"
   required_tables:
     - "mart_italia"
     - "mart_regioni"
+    - "mart_province"
+    - "mart_frane_tipo"
+    - "mart_eventi_anno"
+    - "mart_siti_monitoraggio"
   validate:
     table_rules:
       mart_italia:
+        required_columns: [totale_frane, totale_regioni, media_frane_per_regione, max_frane_regione, min_frane_regione]
         min_rows: 1
       mart_regioni:
+        required_columns: [regione, cod_regione, nr_frane, pct_frane_nazionali]
+        primary_key: [regione]
         min_rows: 20
+      mart_province:
+        required_columns: [uid, cod_prov, provincia, cod_reg, regione, frane_totali, frane_monitorate, eventi_totali, siti_monitoraggio_totali]
+        primary_key: [cod_prov]
+        min_rows: 100
+      mart_frane_tipo:
+        required_columns: [cod_prov, provincia, cod_reg, regione, cod_frana, nr_frane]
+        primary_key: [cod_prov, cod_frana]
+        min_rows: 1000
+      mart_eventi_anno:
+        required_columns: [cod_prov, provincia, cod_reg, regione, anno, nr_eventi]
+        primary_key: [cod_prov, anno]
+        min_rows: 50
+      mart_siti_monitoraggio:
+        required_columns: [cod_prov, provincia, cod_reg, regione, tipo, cod, nr_siti]
+        primary_key: [cod_prov, tipo, cod]
+        min_rows: 1000
 
 validation:
   fail_on_error: true
