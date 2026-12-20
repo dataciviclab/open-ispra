@@ -6,9 +6,9 @@ dataset:
   source_id: "ispra_linked_data"
   tags: [anagrafica, ispra, pesticidi, stazioni]
   category: support
-  description: "Anagrafica stazioni pesticidi ISPRA con coordinate geografiche (2018-2021). ~4-5K stazioni/anno."
+  description: "Anagrafica punti di campionamento pesticidi ISPRA con coordinate geografiche e chiave canonica (2018-2021). 18.986 punti totali."
   years: [2021]
-  # Copertura reale: anagrafica stazioni 2018-2021.
+  # Copertura reale: anagrafica punti di campionamento 2018-2021.
   time_coverage: {start_year: 2018, end_year: 2021}
 
 raw:
@@ -16,7 +16,7 @@ raw:
     - name: "ispra_pest_stations_sparql"
       type: "script"
       purpose: api_harvest
-      reason: "SPARQL dati.isprambiente.it: anagrafica stazioni pesticidi con coordinate (2018-2021)"
+      reason: "SPARQL dati.isprambiente.it: punti di campionamento pesticidi con coordinate, label e chiave canonica (2018-2021)"
       args:
         command: "python scripts/fetch_stations.py raw_input.csv"
         output: "raw_input.csv"
@@ -24,14 +24,16 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno, station_id, lat, lon]
+  required_columns: [anno, feature_uri, station_id, station_key, lat, lon, label]
   read:
     source: auto
     mode: latest
     strict_mode: false
+    quote: '"'
   validate:
-    not_null: [station_id, lat, lon]
-    min_rows: 3000
+    not_null: [station_id, station_key, lat, lon]
+    primary_key: [anno, station_id]
+    min_rows: 15000
 
 mart:
   tables:
@@ -42,9 +44,9 @@ mart:
   validate:
     table_rules:
       mart_stations:
-        required_columns: [anno, station_id, lat, lon]
-        primary_key: [station_id, anno]
-        min_rows: 3000
+        required_columns: [anno, feature_uri, station_id, station_key, lat, lon, label]
+        primary_key: [anno, station_id]
+        min_rows: 15000
 
 validation:
   fail_on_error: true

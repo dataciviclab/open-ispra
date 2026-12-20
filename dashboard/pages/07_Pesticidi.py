@@ -1,19 +1,25 @@
-"""Pesticidi — Deep dive: concentrazioni pesticidi nelle acque sotterranee."""
+"""Pesticidi — Deep dive: concentrazioni nelle acque sotterranee e superficiali."""
 
 import plotly.graph_objects as go
 import streamlit as st
 from sources import fmt_num, load_mart_pest
 
-st.title("🧪 Pesticidi nelle Acque Sotterranee")
+st.title("🧪 Pesticidi nelle Acque")
 
 # ── Load data ────────────────────────────────────────────────────────────
-df = load_mart_pest("mart_sintesi")
+df_all = load_mart_pest("mart_sintesi")
 
-if df.empty:
+if df_all.empty:
     st.warning("Nessun dato disponibile.")
     st.stop()
 
-df = df.sort_values("anno")
+matrici = sorted(df_all["matrice"].unique())
+matrice = st.selectbox("Matrice", matrici)
+df = df_all[df_all["matrice"] == matrice].sort_values("anno")
+
+if df.empty:
+    st.warning("Nessun dato per questa matrice.")
+    st.stop()
 
 # ── KPI Row ──────────────────────────────────────────────────────────────
 k1, k2, k3, k4 = st.columns(4)
@@ -23,18 +29,19 @@ k1.metric("Stazioni monitorate", fmt_num(int(latest["stazioni"])))
 k2.metric("Sostanze analizzate", fmt_num(int(latest["sostanze"])))
 k3.metric(
     "Rilevazioni positive",
-    f"{latest['pct_positive']:.1f}%",
+    f"{latest['pct_positive'] or 0:.1f}%",
     help=f"{fmt_num(int(latest['rilevazioni_positive']))} su {fmt_num(int(latest['totale_misurazioni']))}",
 )
+media_pos = latest["media_cmax_positivi_ug_l"]
 k4.metric(
-    "Media positivi",
-    f"{latest['media_positivi']:.1f} µg/L",
+    "Media max positivi",
+    f"{media_pos:.3f} µg/L" if media_pos is not None else "—",
 )
 
 st.divider()
 
 # ── Trend stazioni e sostanze ───────────────────────────────────────────
-st.subheader("Evoluzione monitoraggio")
+st.subheader(f"Evoluzione monitoraggio — {matrice}")
 
 fig = go.Figure()
 fig.add_trace(go.Scatter(
@@ -85,4 +92,4 @@ st.dataframe(
     width="stretch", hide_index=True,
 )
 
-st.caption("Dati: ISPRA — Pesticidi acque sotterranee · Fonte: open-ispra")
+st.caption("Dati: ISPRA — Pesticidi nelle acque (concentrazioni e conteggi misure) · Fonte: open-ispra")
