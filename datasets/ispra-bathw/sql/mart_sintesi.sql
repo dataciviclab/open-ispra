@@ -1,5 +1,6 @@
 -- ISPRA Balneazione — MART Sintesi
--- Conteggi per stato di qualità (singolo anno)
+-- Conteggi per stato di qualità; '3p' (valore non numerico) resta in valore_grezzo
+-- e viene conteggiato in non_numerico. Le % sono sui soli valori numerici.
 SELECT
     anno,
     COUNT(*) AS totale_siti,
@@ -8,8 +9,9 @@ SELECT
     SUM(CASE WHEN valore = 3 THEN 1 ELSE 0 END) AS sufficiente,
     SUM(CASE WHEN valore = 4 THEN 1 ELSE 0 END) AS scadente,
     SUM(CASE WHEN valore = 0 THEN 1 ELSE 0 END) AS non_classificato,
-    ROUND(100.0 * SUM(CASE WHEN valore IN (1, 2) THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct_ottima,
-    ROUND(100.0 * SUM(CASE WHEN valore IN (1, 2, 3) THEN 1 ELSE 0 END) / COUNT(*), 1) AS pct_almeno_sufficiente
+    SUM(CASE WHEN valore IS NULL THEN 1 ELSE 0 END) AS non_numerico,
+    ROUND(100.0 * SUM(CASE WHEN valore IN (1, 2) THEN 1 ELSE 0 END) / NULLIF(COUNT(valore), 0), 1) AS pct_ottima,
+    ROUND(100.0 * SUM(CASE WHEN valore IN (1, 2, 3) THEN 1 ELSE 0 END) / NULLIF(COUNT(valore), 0), 1) AS pct_almeno_sufficiente
 FROM clean_input
 WHERE indicatore = 'quality'
 GROUP BY anno

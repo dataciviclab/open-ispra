@@ -58,7 +58,7 @@ else:
 st.divider()
 
 # ── Balneazione: trend qualità post-2013 ────────────────────────────────
-st.subheader("🏖️ Qualità acque di balneazione (2013–2024)")
+st.subheader("🏖️ Qualità acque di balneazione (2013–2025)")
 
 if not df_bathw.empty:
     df_bathw_post = df_bathw[df_bathw["anno"] >= 2013].sort_values("anno")
@@ -92,7 +92,7 @@ if not df_bathw.empty:
 else:
     st.info("Nessun dato balneazione disponibile.")
 
-st.caption("Nota: dati pre-2013 su scala binaria (non mostrati). Vedere pagina Balneazione per dettagli.")
+st.caption("Nota: dati pre-2013 su classificazione diversa (incluso valore non numerico `3p`, non mostrato). Vedere pagina Balneazione per dettagli.")
 
 st.divider()
 

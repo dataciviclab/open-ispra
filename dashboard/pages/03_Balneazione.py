@@ -17,11 +17,12 @@ df = df.sort_values("anno")
 
 # ── Warning: breakpoint metodologico 2013 ───────────────────────────────
 st.warning(
-    "⚠️ **Cambio metodologico nel 2013**: prima del 2013 la classificazione "
-    "era binaria (eccellente/scadente). Dal 2013 è stata introdotta la scala "
-    "a 4 livelli (eccellente/buona/sufficiente/scadente) della Direttiva UE "
-    "2006/7/CE. I dati pre-2013 e post-2013 **non sono direttamente comparabili** "
-    "per le colonne 'buona' e 'sufficiente'."
+    "⚠️ **Cambio metodologico nel 2013**: prima del 2013 la fonte usa codici "
+    "diversi (0/1/4 e il valore non numerico `3p`, preservato in "
+    "`valore_grezzo` e conteggiato in `non_numerico`). Dal 2013 è in uso la "
+    "scala a 4 livelli (eccellente/buona/sufficiente/scadente) della "
+    "Direttiva UE 2006/7/CE. I dati pre-2013 e post-2013 **non sono "
+    "direttamente comparabili**."
 )
 
 # ── Split by era ─────────────────────────────────────────────────────────
@@ -59,7 +60,7 @@ else:
 st.divider()
 
 # ── Stacked area: solo post-2013 ────────────────────────────────────────
-st.subheader("Distribuzione qualità nel tempo (2013–2024)")
+st.subheader("Distribuzione qualità nel tempo (2013–2025)")
 
 if not df_post.empty:
     fig = go.Figure()
@@ -113,9 +114,9 @@ if not df_post.empty:
 st.divider()
 
 # ── Serie storica completa (solo eccellente + scadente, binaria) ─────────
-st.subheader("Serie storica completa (1990–2012, classificazione binaria)")
+st.subheader("Serie storica completa (1990–2012, classificazione pre-2013)")
 
-st.caption("Prima del 2013: solo eccellente e scadente. I dati non sono comparabili con il post-2013.")
+st.caption("Prima del 2013: eccellente (1) e scadente (4); i valori `3p` sono in valore_grezzo/non_numerico. I dati non sono comparabili con il post-2013.")
 
 if not df_pre.empty:
     fig3 = go.Figure()
@@ -139,11 +140,12 @@ st.divider()
 st.subheader("Riepilogo annuale")
 
 st.dataframe(
-    df[["anno", "totale_siti", "eccellente", "buona", "sufficiente", "scadente", "pct_eccellente_buona"]]
+    df[["anno", "totale_siti", "eccellente", "buona", "sufficiente", "scadente", "non_classificato", "non_numerico", "pct_eccellente_buona"]]
     .rename(columns={
         "anno": "Anno", "totale_siti": "Siti",
         "eccellente": "Eccellente", "buona": "Buona",
         "sufficiente": "Sufficiente", "scadente": "Scadente",
+        "non_classificato": "Non class.", "non_numerico": "Non num.",
         "pct_eccellente_buona": "% Ottima",
     }),
     width="stretch", hide_index=True,
