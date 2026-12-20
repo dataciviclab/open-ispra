@@ -15,7 +15,7 @@ ISPRA coordina il Sistema Nazionale di Protezione dell'Ambiente, ma i dati ambie
 | `urban` — Qualità urbana | 205K | 1970-2019 | 151 comuni, 468 indicatori | SPARQL |
 | `bathw` — Balneazione | 173K | 1990-2024 | 5.862 siti | SPARQL |
 | `consumo-suolo` — Suolo consumato | 87K | 2012-2024 | 7.896 comuni | XLSX |
-| `iffi` — Frane Italia | 20 | Snapshot | 689K frane, 20 regioni | REST API |
+| `iffi` — Frane Italia | 5.571 | Snapshot | 721K frane, 20 regioni, 107 province | REST API |
 
 ## Esempi di domande
 
