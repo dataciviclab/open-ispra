@@ -11,7 +11,7 @@ ISPRA coordina il Sistema Nazionale di Protezione dell'Ambiente, ma i dati ambie
 | Dataset | Righe | Periodo | Copertura | Fonte |
 |---|---|---|---|---|
 | `rmn` — Livello idrometrico | 11.2M | 2014-2022 | 36 stazioni costiere | SPARQL + CSV |
-| `pest` — Pesticidi acque | 10.8M | 2018-2021 | 7.541 stazioni, 492 sostanze | SPARQL |
+| `pest` — Pesticidi acque | 1.53M | 2018-2021 | 7.725 stazioni, 488 sostanze, 2 matrici | SPARQL |
 | `urban` — Qualità urbana | 205K | 1970-2019 | 151 comuni, 468 indicatori | SPARQL |
 | `bathw` — Balneazione | 173K | 1990-2024 | 5.862 siti | SPARQL |
 | `consumo-suolo` — Suolo consumato | 87K | 2012-2024 | 7.896 comuni | XLSX |
@@ -20,7 +20,7 @@ ISPRA coordina il Sistema Nazionale di Protezione dell'Ambiente, ma i dati ambie
 ## Esempi di domande
 
 - Come cambiano i livelli del mare lungo le coste italiane? (**rmn**)
-- Quante stazioni di monitoraggio rilevano pesticidi nelle acque sotterranee? (**pest**)
+- Quante stazioni di monitoraggio rilevano pesticidi nelle acque? (**pest**)
 - Quali comuni hanno i tassi di consumo suolo più alti? (**consumo-suolo**)
 - Com'è la qualità dell'acqua di balneazione nella mia zona? (**bathw**)
 - Quante frane ci sono nella mia regione? (**iffi**)

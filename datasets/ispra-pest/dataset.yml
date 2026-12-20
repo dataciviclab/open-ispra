@@ -6,7 +6,7 @@ dataset:
   source_id: "ispra_linked_data"
   tags: [ambiente, ispra, pesticidi, acque, inquinamento]
   category: ambiente
-  description: "Concentrazioni pesticidi nelle acque sotterranee in Italia (2018-2021). ~3M misurazioni/anno per sostanza CAS."
+  description: "Pesticidi nelle acque sotterranee e superficiali in Italia (2018-2021). Per anno × matrice × stazione × sostanza: concentrazione massima (e media dove esposta), numero misure e misure positive in µg/l."
   years: [2021]
   # Copertura reale: lo script recupera tutti gli anni (2018-2021) in un singolo CSV.
   time_coverage: {start_year: 2018, end_year: 2021}
@@ -17,7 +17,7 @@ raw:
     - name: "ispra_pest_indicators"
       type: "script"
       purpose: api_harvest
-      reason: "SPARQL dati.isprambiente.it: 4 grafi annuali 2018-2021 con paginazione a 100k righe"
+      reason: "SPARQL dati.isprambiente.it: 4 grafi annuali 2018-2021, metriche cmax/cavg/msrs/posmsr (concentrazioni e conteggi)"
       client:
         timeout: 900
       args:
@@ -27,32 +27,52 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [anno, station_id, cas_number, valore]
+  required_columns: [station_id, station_key, anno, matrice, sostanza_cod, cas_number, concentrazione_max_ug_l, concentrazione_media_ug_l, n_misure, n_misure_positive]
   read:
     source: auto
     mode: latest
     strict_mode: false
+    quote: '"'
     columns:
-      year: VARCHAR
       station_id: VARCHAR
-      cas_number: VARCHAR
+      anno: VARCHAR
+      matrice: VARCHAR
+      sostanza_cod: VARCHAR
+      metrica: VARCHAR
+      valore: VARCHAR
+      unita_misura: VARCHAR
       identifier: VARCHAR
-      value: VARCHAR
-      uom: VARCHAR
   validate:
-    not_null: [anno, station_id, cas_number]
+    not_null: [station_id, anno, matrice, sostanza_cod]
+    primary_key: [station_id, anno, matrice, sostanza_cod]
     min_rows: 1000000
 
 mart:
   tables:
     - name: "mart_sintesi"
       sql: "sql/mart_sintesi.sql"
+    - name: "mart_sostanze"
+      sql: "sql/mart_sostanze.sql"
+    - name: "mart_stazioni"
+      sql: "sql/mart_stazioni.sql"
   required_tables:
     - "mart_sintesi"
+    - "mart_sostanze"
+    - "mart_stazioni"
   validate:
     table_rules:
       mart_sintesi:
-        min_rows: 1
+        required_columns: [anno, matrice, stazioni, sostanze, totale_misurazioni, rilevazioni_positive, pct_positive, media_cmax_positivi_ug_l]
+        primary_key: [anno, matrice]
+        min_rows: 6
+      mart_sostanze:
+        required_columns: [anno, matrice, sostanza_cod, stazioni, totale_misurazioni, rilevazioni_positive, pct_positive, max_concentrazione_ug_l, media_cmax_positivi_ug_l]
+        primary_key: [anno, matrice, sostanza_cod]
+        min_rows: 500
+      mart_stazioni:
+        required_columns: [anno, matrice, station_id, station_key, sostanze, totale_misurazioni, rilevazioni_positive, pct_positive, max_concentrazione_ug_l]
+        primary_key: [anno, matrice, station_id]
+        min_rows: 1000
 
 validation:
   fail_on_error: true
