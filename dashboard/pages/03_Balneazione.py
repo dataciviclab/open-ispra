@@ -60,7 +60,7 @@ else:
 st.divider()
 
 # ── Stacked area: solo post-2013 ────────────────────────────────────────
-st.subheader("Distribuzione qualità nel tempo (2013–2024)")
+st.subheader("Distribuzione qualità nel tempo (2013–2025)")
 
 if not df_post.empty:
     fig = go.Figure()

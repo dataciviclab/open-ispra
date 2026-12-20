@@ -58,7 +58,7 @@ else:
 st.divider()
 
 # ── Balneazione: trend qualità post-2013 ────────────────────────────────
-st.subheader("🏖️ Qualità acque di balneazione (2013–2024)")
+st.subheader("🏖️ Qualità acque di balneazione (2013–2025)")
 
 if not df_bathw.empty:
     df_bathw_post = df_bathw[df_bathw["anno"] >= 2013].sort_values("anno")
