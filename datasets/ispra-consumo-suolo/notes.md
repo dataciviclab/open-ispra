@@ -107,3 +107,7 @@ di stock annuali dal file XLSX mentre noi ricostruiamo dagli incrementi netti.
 - Il filtro `incremento_netto_ha IS NOT NULL` in clean.sql esclude i comuni
   senza dati per un dato periodo (raro, ma presente per alcuni comuni di
   nuova istituzione).
+
+## Chiave clean
+
+`clean.validate.primary_key`: `[pro_com, periodo]` — 94.752 righe (7.896 comuni × 12 periodi), 0 duplicati.

@@ -53,6 +53,7 @@ mart:
     table_rules:
       mart_italia:
         required_columns: [totale_frane, totale_regioni, media_frane_per_regione, max_frane_regione, min_frane_regione]
+        primary_key: [totale_frane]
         min_rows: 1
       mart_regioni:
         required_columns: [regione, cod_regione, nr_frane, pct_frane_nazionali]

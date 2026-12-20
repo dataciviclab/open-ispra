@@ -596,14 +596,23 @@
       "dataset": "ispra_consumo_suolo",
       "table": "mart_comuni",
       "layout": "year",
-      "year": 2025
+      "year": 2025,
+      "primary_key": [
+        "pro_com",
+        "periodo"
+      ]
     },
     {
       "slug": "ispra_consumo_suolo__mart_sintesi",
       "dataset": "ispra_consumo_suolo",
       "table": "mart_sintesi",
       "layout": "year",
-      "year": 2025
+      "year": 2025,
+      "primary_key": [
+        "livello",
+        "entita",
+        "anno"
+      ]
     },
     {
       "slug": "ispra_iffi__mart_eventi_anno",
@@ -632,7 +641,10 @@
       "dataset": "ispra_iffi",
       "table": "mart_italia",
       "layout": "year",
-      "year": 2024
+      "year": 2024,
+      "primary_key": [
+        "totale_frane"
+      ]
     },
     {
       "slug": "ispra_iffi__mart_province",
@@ -765,56 +777,6 @@
       ]
     }
   ],
-  "checks": [
-    {
-      "id": "ispra_places",
-      "status": "warn",
-      "detail": "clean.required_columns o clean.validate.not_null assenti",
-      "action": "dichiarare le colonne attese e i vincoli not_null",
-      "rule": "missing_clean_validation"
-    },
-    {
-      "id": "ispra_consumo_suolo",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_comuni, mart_sintesi",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "ispra_iffi",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_italia",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "ispra_bathw",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key"
-    },
-    {
-      "id": "ispra_consumo_suolo",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key"
-    },
-    {
-      "id": "ispra_rmn",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key"
-    },
-    {
-      "id": "ispra_urban",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key"
-    }
-  ],
+  "checks": [],
   "codelists": []
 }

@@ -46,3 +46,7 @@ Una entry per `codice_istat`. Alcuni comuni hanno nomi bilingue
 cd open-ispra
 toolkit run --config support/ispra-places/dataset.yml
 ```
+
+## Validazione clean
+
+`clean.validate.not_null`: `[codice_istat, nome, livello]`; `primary_key`: `[codice_istat]` (7.000+ righe, 0 duplicati).

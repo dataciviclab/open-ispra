@@ -43,6 +43,7 @@ clean:
   required_columns: [codice_istat, livello, indicatore, anno, valore, unita_misura]
   validate:
     not_null: [codice_istat, indicatore, anno]
+    primary_key: [codice_istat, livello, indicatore, anno]
     min_rows: 50000
 
 mart:

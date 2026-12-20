@@ -36,6 +36,7 @@ clean:
   sql: "sql/clean.sql"
   required_columns: [codice_istat, nome, livello]
   validate:
+    not_null: [codice_istat, nome, livello]
     primary_key: [codice_istat]
     min_rows: 7000
 
