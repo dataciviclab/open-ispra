@@ -41,3 +41,7 @@ grafo è vuoto; non è più interrogato dallo script.
   `quote: '"'`, altrimenti DuckDB (con `columns`/`skip`) non rileva le quote
   entro il `sample_size` e perde le 3.598 righe `uom=0=no1=yes` (2010-2019).
 - Il dataset è molto ampio: serve paginazione SPARQL (pages=10, step=5000)
+
+## Chiave clean
+
+`clean.validate.primary_key`: `[codice_istat, livello, indicatore, anno]` — 205.044 righe, 0 duplicati.

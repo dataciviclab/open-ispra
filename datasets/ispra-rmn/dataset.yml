@@ -32,7 +32,7 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [station_id, anno, mese, timestamp_utc, livello]
+  required_columns: [station_id, anno, mese, timestamp_utc, livello, occorrenza]
   read:
     source: auto
     mode: latest
@@ -45,7 +45,8 @@ clean:
       timestamp_utc: VARCHAR
       livello: VARCHAR
   validate:
-    not_null: [station_id, anno, mese, timestamp_utc, livello]
+    not_null: [station_id, anno, mese, timestamp_utc, livello, occorrenza]
+    primary_key: [station_id, timestamp_utc, occorrenza]
     min_rows: 1000000
 
 mart:

@@ -37,6 +37,7 @@ clean:
     # filtro PRO_COM in clean.sql.
   validate:
     not_null: [anno]
+    primary_key: [pro_com, periodo]
     min_rows: 70000
     # ~7.896 comuni x 12 periodi = ~94.752 righe in formato long
 
@@ -55,8 +56,42 @@ mart:
   validate:
     table_rules:
       mart_comuni:
+        required_columns:
+          - pro_com
+          - comune
+          - provincia
+          - regione
+          - periodo
+          - anno
+          - incremento_netto_ha
+          - incremento_lordo_ha
+          - ripristino_ha
+          - stock_ha
+          - stock_pct
+          - classe_consumo
+          - media_nazionale_stock_pct
+          - media_regionale_stock_pct
+          - std_nazionale_stock_pct
+          - percentile_stock_pct
+          - distanza_media_nazionale_pct
+          - media_nazionale_inc_netto
+          - media_regionale_inc_netto
+          - percentile_inc_netto
+          - fascia_consumo_suolo
+        primary_key: [pro_com, periodo]
         min_rows: 70000
       mart_sintesi:
+        required_columns:
+          - livello
+          - entita
+          - anno
+          - comuni
+          - avg_stock_pct
+          - tot_stock_ha
+          - tot_inc_netto_ha
+          - tot_inc_lordo_ha
+          - tot_ripristino_ha
+        primary_key: [livello, entita, anno]
         min_rows: 500
 
 validation:

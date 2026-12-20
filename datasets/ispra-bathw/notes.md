@@ -58,3 +58,7 @@ Ogni indicatore è un nodo con:
 TOOLKIT_ALLOW_SCRIPT_SOURCE=1 toolkit run --config datasets/ispra-bathw/dataset.yml
 ```
 Fetch 36 query SPARQL, ~40 s.
+
+## Chiave clean
+
+`clean.validate.primary_key`: `[codice_sito, indicatore, anno]` — 184.738 righe, 0 duplicati.

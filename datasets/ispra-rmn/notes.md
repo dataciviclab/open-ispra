@@ -60,3 +60,7 @@ TOOLKIT_ALLOW_SCRIPT_SOURCE=1 toolkit run --config datasets/ispra-rmn/dataset.ym
 Fetch hydrometric completo: ~2,7k file scaricabili su ~5,1k URL (~290 MB);
 preferire la pipeline CI post-merge. Per prove locali usare `--max-files`/`--workers`
 sul solo script.
+
+## Chiave clean e `occorrenza`
+
+`clean.validate.primary_key`: `[station_id, timestamp_utc, occorrenza]`. La fonte ha 685 coppie `(station_id, timestamp_utc)` con due letture diverse di `livello`; `occorrenza` = `ROW_NUMBER()` su `(station_id, timestamp_utc)`, ordinata per `livello`, è un identificativo tecnico di riga, non un ranking, e preserva tutte le 11.217.681 righe.
