@@ -17,7 +17,7 @@ raw:
     - name: "ispra_pest_indicators"
       type: "script"
       purpose: api_harvest
-      reason: "SPARQL dati.isprambiente.it: 4 query paginate per anno sui grafi pesticidi"
+      reason: "SPARQL dati.isprambiente.it: 4 grafi annuali 2018-2021 con paginazione a 100k righe"
       client:
         timeout: 900
       args:
