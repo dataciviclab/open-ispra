@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "ispra_rmn_fetch"
       type: "script"
+      purpose: api_harvest
+      reason: "SPARQL per URL CSV stazioni + download/merge di 36 stazioni (2010-2023)"
       client:
         # Il fetch scarica ~30K CSV: ~11-15 min, variabile col carico. A 900s
         # andava in timeout a intermittenza (run #9 rosso, run 2026-11-01 ok).

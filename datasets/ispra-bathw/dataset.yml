@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "ispra_bathw_sparql_all"
       type: "script"
+      purpose: api_harvest
+      reason: "SPARQL dati.isprambiente.it per 35 grafi annuali (1990-2024) in un CSV"
       args:
         command: "python scripts/fetch_bathw.py raw_input.csv"
         output: "raw_input.csv"

@@ -17,6 +17,8 @@ raw:
   sources:
     - name: "ispra_urban_sparql_all"
       type: "script"
+      purpose: api_harvest
+      reason: "SPARQL dati.isprambiente.it per 27 grafi annuali disponibili (1970-2019)"
       args:
         command: "python scripts/fetch_urban.py raw_input.csv"
         output: "raw_input.csv"
