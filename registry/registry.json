@@ -262,9 +262,19 @@
         "end": 2021
       },
       "partitions": {
-        "2021": 6931558
+        "2021": 1535406
       },
       "columns": [
+        {
+          "name": "station_id",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "station_key",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
         {
           "name": "anno",
           "type": "INTEGER",
@@ -272,7 +282,12 @@
           "semantic_type": "year"
         },
         {
-          "name": "station_id",
+          "name": "matrice",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "sostanza_cod",
           "type": "VARCHAR",
           "role": "dimension"
         },
@@ -282,21 +297,33 @@
           "role": "dimension"
         },
         {
-          "name": "valore",
+          "name": "concentrazione_max_ug_l",
           "type": "DOUBLE",
           "role": "metric"
         },
         {
-          "name": "unita_misura",
-          "type": "VARCHAR",
-          "role": "dimension"
+          "name": "concentrazione_media_ug_l",
+          "type": "DOUBLE",
+          "role": "metric"
+        },
+        {
+          "name": "n_misure",
+          "type": "BIGINT",
+          "role": "metric"
+        },
+        {
+          "name": "n_misure_positive",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
-        "ispra_pest__mart_sintesi"
+        "ispra_pest__mart_sintesi",
+        "ispra_pest__mart_sostanze",
+        "ispra_pest__mart_stazioni"
       ],
       "last_run": {
-        "at": "2026-12-02T00:48:17.890626+00:00",
+        "at": "2026-12-20T16:23:34.575108+00:00",
         "year": 2021,
         "status": "SUCCESS"
       }
@@ -318,7 +345,7 @@
         "end": 2021
       },
       "partitions": {
-        "2021": 16507
+        "2021": 18986
       },
       "columns": [
         {
@@ -328,7 +355,17 @@
           "semantic_type": "year"
         },
         {
+          "name": "feature_uri",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
           "name": "station_id",
+          "type": "VARCHAR",
+          "role": "dimension"
+        },
+        {
+          "name": "station_key",
           "type": "VARCHAR",
           "role": "dimension"
         },
@@ -341,13 +378,18 @@
           "name": "lon",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "label",
+          "type": "VARCHAR",
+          "role": "dimension"
         }
       ],
       "mart_refs": [
         "ispra_pest_stations__mart_stations"
       ],
       "last_run": {
-        "at": "2026-12-20T16:03:54.582535+00:00",
+        "at": "2026-12-20T16:30:33.985517+00:00",
         "year": 2021,
         "status": "SUCCESS"
       }
@@ -393,7 +435,7 @@
         "ispra_places__mart_places"
       ],
       "last_run": {
-        "at": "2026-12-20T16:04:02.665337+00:00",
+        "at": "2026-12-20T16:23:31.563506+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -624,7 +666,35 @@
       "dataset": "ispra_pest",
       "table": "mart_sintesi",
       "layout": "year",
-      "year": 2021
+      "year": 2021,
+      "primary_key": [
+        "anno",
+        "matrice"
+      ]
+    },
+    {
+      "slug": "ispra_pest__mart_sostanze",
+      "dataset": "ispra_pest",
+      "table": "mart_sostanze",
+      "layout": "year",
+      "year": 2021,
+      "primary_key": [
+        "anno",
+        "matrice",
+        "sostanza_cod"
+      ]
+    },
+    {
+      "slug": "ispra_pest__mart_stazioni",
+      "dataset": "ispra_pest",
+      "table": "mart_stazioni",
+      "layout": "year",
+      "year": 2021,
+      "primary_key": [
+        "anno",
+        "matrice",
+        "station_id"
+      ]
     },
     {
       "slug": "ispra_pest_stations__mart_stations",
@@ -633,8 +703,8 @@
       "layout": "year",
       "year": 2021,
       "primary_key": [
-        "station_id",
-        "anno"
+        "anno",
+        "station_id"
       ]
     },
     {
@@ -713,27 +783,6 @@
       "rule": "missing_mart_validation"
     },
     {
-      "id": "ispra_pest",
-      "status": "warn",
-      "detail": "mart senza required_columns/primary_key: mart_sintesi",
-      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
-      "rule": "missing_mart_validation"
-    },
-    {
-      "id": "ispra_pest",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualità e quirk del dataset",
-      "rule": "missing_notes"
-    },
-    {
-      "id": "ispra_pest_stations",
-      "status": "warn",
-      "detail": "notes.md assente",
-      "action": "documentare fonte, grano, qualità e quirk del dataset",
-      "rule": "missing_notes"
-    },
-    {
       "id": "ispra_bathw",
       "status": "warn",
       "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
@@ -742,20 +791,6 @@
     },
     {
       "id": "ispra_consumo_suolo",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key"
-    },
-    {
-      "id": "ispra_pest",
-      "status": "warn",
-      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
-      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
-      "rule": "missing_primary_key"
-    },
-    {
-      "id": "ispra_pest_stations",
       "status": "warn",
       "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
       "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
