@@ -34,8 +34,9 @@ Verificato in sede di probe:
   chiave, valore`; entità `italia` (1) e `provincia` (107); metriche scalari,
   `frane_tipo` (chiave=cod 0-11), `eventi_anno` (chiave=anno),
   `siti_tipo`/`siti_strumento` (chiave=cod), `frane_monitorate_tipo`.
-- **CLEAN**: stessi campi tipizzati (`livello`, `metrica`, `chiave`, `valore`
-  testuali; `uid`, `cod_reg`, `cod_prov` INTEGER; `valore` BIGINT).
+- **CLEAN**: stessi 9 campi tipizzati — `VARCHAR` per `livello`, `regione`,
+  `nome`, `metrica`, `chiave`; `INTEGER` per `uid`, `cod_reg`, `cod_prov`;
+  `BIGINT` per `valore`.
 - **MART**:
   - `mart_italia` — colonne storiche invariate (compatibilità dashboard);
   - `mart_regioni` — colonne storiche invariate (aggregate province);
