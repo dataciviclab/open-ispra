@@ -13,6 +13,8 @@ raw:
   sources:
     - name: "ispra_iffi_api"
       type: "script"
+      purpose: api_harvest
+      reason: "IdroGEO API: statistiche frane Italia e per regione (endpoint italia/regioni)"
       args:
         command: "python scripts/fetch_iffi.py raw_input.csv"
         output: "raw_input.csv"
