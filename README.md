@@ -13,7 +13,7 @@ ISPRA coordina il Sistema Nazionale di Protezione dell'Ambiente, ma i dati ambie
 | `rmn` — Livello idrometrico | 11.2M | 2014-2022 | 36 stazioni costiere | SPARQL + CSV |
 | `pest` — Pesticidi acque | 1.53M | 2018-2021 | 7.725 stazioni, 488 sostanze, 2 matrici | SPARQL |
 | `urban` — Qualità urbana | 205K | 1970-2019 | 151 comuni, 468 indicatori | SPARQL |
-| `bathw` — Balneazione | 173K | 1990-2024 | 5.862 siti | SPARQL |
+| `bathw` — Balneazione | 185K | 1990-2025 | 5.865 siti | SPARQL |
 | `consumo-suolo` — Suolo consumato | 87K | 2012-2024 | 7.896 comuni | XLSX |
 | `iffi` — Frane Italia | 5.571 | Snapshot | 721K frane, 20 regioni, 107 province | REST API |
 

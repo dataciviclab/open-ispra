@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fetch ISPRA bathw data from SPARQL endpoint for all available years.
 
-Genera un CSV con tutti gli anni (1990-2024).
+Genera un CSV con tutti gli anni (1990-2025).
 Uso: python fetch_bathw.py [output_path]
 """
 
@@ -13,11 +13,11 @@ import sys
 WORKSPACE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 sys.path.insert(0, WORKSPACE)
 
-from lab_connectors.http.sparql import execute_sparql
+from lab_connectors.http.sparql import execute_sparql  # noqa: E402
 
 ENDPOINT = "https://dati.isprambiente.it/sparql"
 GRAPH_BASE = "https://w3id.org/italia/env/ld/bathw"
-YEARS = list(range(1990, 2025))  # 1990-2024
+YEARS = list(range(1990, 2026))  # 1990-2025
 
 
 def _val(binding):
@@ -50,19 +50,18 @@ def main():
         graph = f"{GRAPH_BASE}/{year}/"
         query = build_query(graph)
         print(f"  {year}...", end="", flush=True, file=sys.stderr)
-        try:
-            bindings = execute_sparql(ENDPOINT, query, timeout=120)
-            for b in bindings:
-                all_rows.append({
-                    "uri": _val(b.get("uri")),
-                    "label": _val(b.get("label")),
-                    "value": _val(b.get("value")),
-                    "uom": _val(b.get("uom")),
-                    "year": year,
-                })
-            print(f" {len(bindings)} righe", file=sys.stderr)
-        except Exception as e:
-            print(f" ERRORE: {e}", file=sys.stderr)
+        bindings = execute_sparql(ENDPOINT, query, timeout=120)
+        if not bindings:
+            raise RuntimeError(f"Nessun dato per il graph {graph}")
+        for b in bindings:
+            all_rows.append({
+                "uri": _val(b.get("uri")),
+                "label": _val(b.get("label")),
+                "value": _val(b.get("value")),
+                "uom": _val(b.get("uom")),
+                "year": year,
+            })
+        print(f" {len(bindings)} righe", file=sys.stderr)
 
     if all_rows:
         fieldnames = ["uri", "label", "value", "uom", "year"]

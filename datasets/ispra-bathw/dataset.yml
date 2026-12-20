@@ -6,19 +6,18 @@ dataset:
   source_id: "ispra_linked_data"
   tags: [ambiente, ispra, balneazione, acqua, qualita]
   category: ambiente
-  description: "Qualita acque di balneazione in Italia (1990-2024). Dati SPARQL da linked.isprambiente.it. 35 anni di serie storica, ~5.500 siti/anno."
+  description: "Qualita acque di balneazione in Italia (1990-2025). Dati SPARQL da linked.isprambiente.it. 36 anni di serie storica, ~5.500 siti/anno."
+  # Anno nominale/partizione: la serie 1990-2025 e' in un unico fetch.
+  # Resta 2024 per non spostare il path GCS/registry gia' pubblicato.
   years: [2024]
-  # Copertura reale: serie 1990-2024 in un unico fetch.
-  time_coverage: {start_year: 1990, end_year: 2024}
-  # Anno nominale: lo script recupera TUTTI gli anni (1990-2024) in un singolo CSV.
-  # year=2024 e il nome del run, non limita i dati scaricati.
+  time_coverage: {start_year: 1990, end_year: 2025}
 
 raw:
   sources:
     - name: "ispra_bathw_sparql_all"
       type: "script"
       purpose: api_harvest
-      reason: "SPARQL dati.isprambiente.it per 35 grafi annuali (1990-2024) in un CSV"
+      reason: "SPARQL dati.isprambiente.it per 36 grafi annuali (1990-2025) in un CSV"
       args:
         command: "python scripts/fetch_bathw.py raw_input.csv"
         output: "raw_input.csv"
@@ -26,10 +25,10 @@ raw:
 
 clean:
   sql: "sql/clean.sql"
-  required_columns: [codice_sito, indicatore, anno, valore, unita_misura]
+  required_columns: [codice_sito, indicatore, anno, valore_grezzo, valore, unita_misura]
   validate:
-    not_null: [codice_sito, indicatore, anno]
-    min_rows: 100000
+    not_null: [codice_sito, indicatore, anno, valore_grezzo]
+    min_rows: 180000
 
 mart:
   tables:
@@ -43,11 +42,11 @@ mart:
   validate:
     table_rules:
       mart_sintesi:
-        required_columns: [anno, totale_siti, eccellente, buona, sufficiente, scadente]
+        required_columns: [anno, totale_siti, eccellente, buona, sufficiente, scadente, non_numerico]
         primary_key: [anno]
         min_rows: 30
       mart_sintesi_anno:
-        required_columns: [anno, totale_siti, eccellente, buona, sufficiente, scadente]
+        required_columns: [anno, totale_siti, eccellente, buona, sufficiente, scadente, non_numerico]
         primary_key: [anno]
         min_rows: 30
 

@@ -92,7 +92,7 @@ if not df_bathw.empty:
 else:
     st.info("Nessun dato balneazione disponibile.")
 
-st.caption("Nota: dati pre-2013 su scala binaria (non mostrati). Vedere pagina Balneazione per dettagli.")
+st.caption("Nota: dati pre-2013 su classificazione diversa (incluso valore non numerico `3p`, non mostrato). Vedere pagina Balneazione per dettagli.")
 
 st.divider()
 
