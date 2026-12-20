@@ -18,10 +18,10 @@ from lab_connectors.http.sparql import execute_sparql
 ENDPOINT = "https://dati.isprambiente.it/sparql"
 GRAPH_BASE = "https://w3id.org/italia/env/ld/urban"
 
-# Anni disponibili dal catalogo SPARQL (estratti dall'inventario graph)
+# Anni con dati verificati sul graph (1999 e' vuoto; 2019 parziale)
 YEARS = [
     1970, 1982,
-    1990, 1991, 1995, 1998, 1999,
+    1990, 1991, 1995, 1998,
     2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009,
     2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019,
 ]
