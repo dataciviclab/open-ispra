@@ -67,7 +67,7 @@
         "ispra_bathw__mart_sintesi_anno"
       ],
       "last_run": {
-        "at": "2026-12-20T16:38:28.923773+00:00",
+        "at": "2026-12-20T16:47:35.308904+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -159,7 +159,7 @@
         "ispra_consumo_suolo__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-02T00:47:59.115743+00:00",
+        "at": "2026-12-20T16:48:51.393334+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -244,7 +244,7 @@
         "ispra_iffi__mart_siti_monitoraggio"
       ],
       "last_run": {
-        "at": "2026-12-20T16:04:05.498291+00:00",
+        "at": "2026-12-20T16:48:57.840721+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -394,7 +394,7 @@
         "ispra_pest_stations__mart_stations"
       ],
       "last_run": {
-        "at": "2026-12-20T16:38:17.328456+00:00",
+        "at": "2026-12-20T16:47:20.943827+00:00",
         "year": 2021,
         "status": "SUCCESS"
       }
@@ -440,7 +440,7 @@
         "ispra_places__mart_places"
       ],
       "last_run": {
-        "at": "2026-12-20T16:38:26.436050+00:00",
+        "at": "2026-12-20T16:51:18.921522+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -493,6 +493,11 @@
           "name": "livello",
           "type": "DOUBLE",
           "role": "metric"
+        },
+        {
+          "name": "occorrenza",
+          "type": "BIGINT",
+          "role": "metric"
         }
       ],
       "mart_refs": [
@@ -500,7 +505,7 @@
         "ispra_rmn__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-20T15:52:07.966604+00:00",
+        "at": "2026-12-20T16:49:03.735697+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -564,7 +569,7 @@
         "ispra_urban__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-20T15:53:02.866556+00:00",
+        "at": "2026-12-20T16:50:16.757884+00:00",
         "year": 2018,
         "status": "SUCCESS"
       }
