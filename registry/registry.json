@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-ispra",
   "source_repo": "dataciviclab/open-ispra",
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-20",
   "gcs": {
     "clean": "year",
     "prefix": "open-ispra/"
@@ -311,7 +311,7 @@
         "ispra_pest_stations__mart_stations"
       ],
       "last_run": {
-        "at": "2026-12-02T00:46:27.997233+00:00",
+        "at": "2026-12-20T15:51:56.216390+00:00",
         "year": 2021,
         "status": "SUCCESS"
       }
@@ -357,7 +357,7 @@
         "ispra_places__mart_places"
       ],
       "last_run": {
-        "at": "2026-12-02T00:46:36.115039+00:00",
+        "at": "2026-12-20T15:52:04.075148+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -377,11 +377,11 @@
       ],
       "category": "ambiente",
       "period": {
-        "start": 2010,
+        "start": 2014,
         "end": 2022
       },
       "partitions": {
-        "2023": 29229815
+        "2023": 11217681
       },
       "columns": [
         {
@@ -417,7 +417,7 @@
         "ispra_rmn__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-02T00:57:00.828795+00:00",
+        "at": "2026-12-20T15:52:07.966604+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -439,7 +439,7 @@
         "end": 2019
       },
       "partitions": {
-        "2018": 201446
+        "2018": 205044
       },
       "columns": [
         {
@@ -481,7 +481,7 @@
         "ispra_urban__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-02T01:16:17.582406+00:00",
+        "at": "2026-12-20T15:53:02.866556+00:00",
         "year": 2018,
         "status": "SUCCESS"
       }
@@ -569,14 +569,21 @@
       "dataset": "ispra_rmn",
       "table": "mart_sintesi",
       "layout": "year",
-      "year": 2023
+      "year": 2023,
+      "primary_key": [
+        "station_id",
+        "anno"
+      ]
     },
     {
       "slug": "ispra_rmn__mart_stazioni",
       "dataset": "ispra_rmn",
       "table": "mart_stazioni",
       "layout": "year",
-      "year": 2023
+      "year": 2023,
+      "primary_key": [
+        "station_id"
+      ]
     },
     {
       "slug": "ispra_urban__mart_comuni",
@@ -600,6 +607,98 @@
       ]
     }
   ],
-  "checks": [],
+  "checks": [
+    {
+      "id": "ispra_places",
+      "status": "warn",
+      "detail": "clean.required_columns o clean.validate.not_null assenti",
+      "action": "dichiarare le colonne attese e i vincoli not_null",
+      "rule": "missing_clean_validation"
+    },
+    {
+      "id": "ispra_consumo_suolo",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_comuni, mart_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "ispra_iffi",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_italia, mart_regioni",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "ispra_pest",
+      "status": "warn",
+      "detail": "mart senza required_columns/primary_key: mart_sintesi",
+      "action": "completare mart.validate.table_rules per ogni tabella pubblica",
+      "rule": "missing_mart_validation"
+    },
+    {
+      "id": "ispra_iffi",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "ispra_pest",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "ispra_pest_stations",
+      "status": "warn",
+      "detail": "notes.md assente",
+      "action": "documentare fonte, grano, qualità e quirk del dataset",
+      "rule": "missing_notes"
+    },
+    {
+      "id": "ispra_bathw",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "ispra_consumo_suolo",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "ispra_pest",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "ispra_pest_stations",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "ispra_rmn",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    },
+    {
+      "id": "ispra_urban",
+      "status": "warn",
+      "detail": "clean.validate.primary_key assente: nessun controllo duplicati",
+      "action": "dichiarare la chiave naturale o motivare la deroga in notes.md",
+      "rule": "missing_primary_key"
+    }
+  ],
   "codelists": []
 }
