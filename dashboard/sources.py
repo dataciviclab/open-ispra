@@ -13,9 +13,6 @@ from lab_connectors.duckdb.queries import (
     load_mart_table as _load_mart_table,
 )
 from lab_connectors.duckdb.queries import (
-    query_clean as _query_clean,
-)
-from lab_connectors.duckdb.queries import (
     years_from_registry,
 )
 from lab_connectors.formatters import fmt_num, fmt_pct  # noqa: F401  # re-export for pages
@@ -43,12 +40,6 @@ for _key, _slug in _KEY_MAP.items():
     _DS[_key] = (_slug, years_from_registry(_registry, slug=_slug))
 
 
-def _q(key: str, sql: str, year: int | None = None):
-    slug, years = _DS[key]
-    yrs = [year] if year else years
-    return _query_clean(slug, sql, yrs, prefix=PREFIX)
-
-
 def _mart(key: str, table: str, year: int | None = None):
     slug, years = _DS[key]
     yr = year or years[-1]
@@ -59,19 +50,10 @@ def _mart(key: str, table: str, year: int | None = None):
 # Query functions
 # ---------------------------------------------------------------------------
 
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_consumo_suolo(sql: str, year: int | None = None):
-    return _q("consumo_suolo", sql, year)
-
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_mart_consumo_suolo(table: str, year: int | None = None):
     return _mart("consumo_suolo", table, year)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_bathw(sql: str, year: int | None = None):
-    return _q("bathw", sql, year)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -80,18 +62,8 @@ def load_mart_bathw(table: str, year: int | None = None):
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def query_rmn(sql: str, year: int | None = None):
-    return _q("rmn", sql, year)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
 def load_mart_rmn(table: str, year: int | None = None):
     return _mart("rmn", table, year)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_iffi(sql: str, year: int | None = None):
-    return _q("iffi", sql, year)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -100,18 +72,8 @@ def load_mart_iffi(table: str, year: int | None = None):
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
-def query_urban(sql: str, year: int | None = None):
-    return _q("urban", sql, year)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
 def load_mart_urban(table: str, year: int | None = None):
     return _mart("urban", table, year)
-
-
-@st.cache_data(ttl=3600, show_spinner=False)
-def query_pest(sql: str, year: int | None = None):
-    return _q("pest", sql, year)
 
 
 @st.cache_data(ttl=3600, show_spinner=False)
