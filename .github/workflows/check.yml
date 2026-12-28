@@ -34,3 +34,13 @@ jobs:
     with:
       configs: ${{ needs.detect.outputs.dirs }}
       years: "from-config"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dataciviclab/.github/actions/python-setup@main
+        with:
+          install-extras: "dev"
+      - name: pytest
+        run: python -m pytest dashboard/tests/ -q
