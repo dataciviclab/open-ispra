@@ -3,7 +3,7 @@ schema_version: 1
 
 dataset:
   name: "ispra_iffi"
-  source_id: "ispra"
+  source_id: "ispra_idrogeo"
   tags: [ambiente, ispra, frane, dissesto, idrogeologico, monitoraggio]
   category: ambiente
   description: "Inventario dei Fenomeni Franosi in Italia (IFFI). Riepiloghi Italia e 107 province da IdroGEO API: frane per tipo, eventi per anno, siti di monitoraggio, documenti/foto/video."

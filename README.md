@@ -86,4 +86,4 @@ scripts/              utility per probing SPARQL
 
 ## Licenza
 
-Dati: CC BY 4.0 (fonti ISPRA). Codice: MIT.
+Dati: CC BY 4.0 (fonti ISPRA), salvo il dataset IFFI distribuito con CC BY-SA 4.0. Codice: MIT.

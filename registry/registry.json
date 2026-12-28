@@ -76,7 +76,7 @@
       "slug": "ispra_consumo_suolo",
       "name": "Ispra Consumo Suolo",
       "description": "Consumo di suolo in Italia per comune (2006-2025). Serie per periodo da ISPRA/SNPA: incrementi netti/lordi, ripristini e stock di suolo consumato.",
-      "source_id": "ispra",
+      "source_id": "ispra_snpa",
       "tags": [
         "ambiente",
         "ispra",
@@ -168,7 +168,7 @@
       "slug": "ispra_iffi",
       "name": "Ispra Iffi",
       "description": "Inventario dei Fenomeni Franosi in Italia (IFFI). Statistiche frane per regione e provincia da IdroGEO API.",
-      "source_id": "ispra",
+      "source_id": "ispra_idrogeo",
       "tags": [
         "ambiente",
         "ispra",

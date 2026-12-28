@@ -3,7 +3,7 @@ schema_version: 1
 
 dataset:
   name: "ispra_consumo_suolo"
-  source_id: "ispra"
+  source_id: "ispra_snpa"
   tags: [ambiente, ispra, consumo, suolo]
   category: ambiente
   description: "Consumo di suolo in Italia per comune (2006-2025). Serie per periodo da ISPRA/SNPA: incrementi netti/lordi, ripristini e stock di suolo consumato."
