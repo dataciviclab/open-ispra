@@ -19,6 +19,15 @@ on:
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch:
+    inputs:
+      datasets:
+        description: "Uno o più slug separati da virgola (o path del dataset.yml). Vuoto = tutti. Vedi ADR-002."
+        required: false
+        default: ""
+      years:
+        description: "Anni per il run: vuoto = default; 'latest' = ultimo anno configurato; oppure lista (es. 2025,2024)."
+        required: false
+        default: ""
 
 concurrency:
   group: open-ispra-pipeline-${{ github.event.pull_request.number || github.ref || 'schedule' }}
@@ -34,7 +43,10 @@ jobs:
       detect-paths: "datasets support"
       run-command: "make run-all"
       run-batch-command: "make run-batch"
-      extra-env: "TOOLKIT_ALLOW_SCRIPT_SOURCE=1"
+      # Dispatch selettivo gestito dal reusable (ADR-002).
+      datasets: ${{ inputs.datasets }}
+      years: ${{ inputs.years }}
+      extra-env: "TOOLKIT_ALLOW_SCRIPT_SOURCE=1\nBLOCKED_SOURCE_PROXY=${{ vars.BLOCKED_SOURCE_PROXY }}"
     permissions:
       contents: write
       pull-requests: write
