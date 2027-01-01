@@ -2,7 +2,7 @@
   "schema_version": 2,
   "repo": "open-ispra",
   "source_repo": "dataciviclab/open-ispra",
-  "updated_at": "2026-12-20",
+  "updated_at": "2027-01-01",
   "gcs": {
     "clean": "year",
     "prefix": "open-ispra/"
@@ -67,7 +67,7 @@
         "ispra_bathw__mart_sintesi_anno"
       ],
       "last_run": {
-        "at": "2026-12-20T16:47:35.308904+00:00",
+        "at": "2027-01-01T18:18:32.706826+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -159,7 +159,7 @@
         "ispra_consumo_suolo__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-20T16:48:51.393334+00:00",
+        "at": "2027-01-01T18:19:49.795245+00:00",
         "year": 2025,
         "status": "SUCCESS"
       }
@@ -244,7 +244,7 @@
         "ispra_iffi__mart_siti_monitoraggio"
       ],
       "last_run": {
-        "at": "2026-12-20T16:48:57.840721+00:00",
+        "at": "2027-01-01T18:20:16.333264+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -328,7 +328,7 @@
         "ispra_pest__mart_stazioni"
       ],
       "last_run": {
-        "at": "2026-12-20T16:23:34.575108+00:00",
+        "at": "2027-01-01T18:20:20.604154+00:00",
         "year": 2021,
         "status": "SUCCESS"
       }
@@ -394,7 +394,7 @@
         "ispra_pest_stations__mart_stations"
       ],
       "last_run": {
-        "at": "2026-12-20T16:47:20.943827+00:00",
+        "at": "2027-01-01T18:18:22.280815+00:00",
         "year": 2021,
         "status": "SUCCESS"
       }
@@ -440,7 +440,7 @@
         "ispra_places__mart_places"
       ],
       "last_run": {
-        "at": "2026-12-20T16:51:18.921522+00:00",
+        "at": "2027-01-01T18:18:30.568604+00:00",
         "year": 2024,
         "status": "SUCCESS"
       }
@@ -505,7 +505,7 @@
         "ispra_rmn__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-20T16:49:03.735697+00:00",
+        "at": "2027-01-01T18:26:15.055376+00:00",
         "year": 2023,
         "status": "SUCCESS"
       }
@@ -569,7 +569,7 @@
         "ispra_urban__mart_sintesi"
       ],
       "last_run": {
-        "at": "2026-12-20T16:50:16.757884+00:00",
+        "at": "2027-01-01T18:27:07.780106+00:00",
         "year": 2018,
         "status": "SUCCESS"
       }
